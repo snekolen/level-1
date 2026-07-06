@@ -900,6 +900,7 @@ limit_bottom = 192
 
 [node name="GreenNinja" parent="ObstacleLayer" unique_id=1716038903 instance=ExtResource("6_nr542")]
 position = Vector2(-37, -16)
+dialogue_lines = Array[String](["Hello there!", "There's plenty of hostile slimes here, so stay safe."])
 
 [node name="Sprite2D" parent="ObstacleLayer/GreenNinja" index="0" unique_id=666302090]
 position = Vector2(13, -14)
