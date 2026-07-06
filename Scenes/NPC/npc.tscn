@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://iyya7tffm26r"]
+
+[ext_resource type="Script" uid="uid://dyp4m510nimax" path="res://Scenes/NPC/npc.gd" id="1_bjna2"]
+[ext_resource type="Texture2D" uid="uid://xdscxph5t46w" path="res://Assets/Ninja Adventure - Asset Pack/Actor/Characters/NinjaGreen/SpriteSheet.png" id="2_aqj1y"]
+[ext_resource type="Texture2D" uid="uid://b85qp14egd0po" path="res://Assets/Ninja Adventure - Asset Pack/Ui/Dialog/DialogBoxFaceset.png" id="3_0s07e"]
+[ext_resource type="Texture2D" uid="uid://3kor6fajucok" path="res://Assets/Ninja Adventure - Asset Pack/Actor/Characters/NinjaGreen/Faceset.png" id="4_aqj1y"]
+[ext_resource type="AudioStream" uid="uid://d1y3os1cia0k2" path="res://Assets/Ninja Adventure - Asset Pack/Sounds/Game/Voice3.wav" id="5_n8r46"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjna2"]
+atlas = ExtResource("2_aqj1y")
+region = Rect2(0, 0, 16.63379, 16.71574)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s07e"]
+size = Vector2(13, 13)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0s07e"]
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aqj1y"]
+font_size = 15
+
+[node name="NPC" type="StaticBody2D" unique_id=1716038903 groups=["interactable"]]
+process_mode = 3
+script = ExtResource("1_bjna2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=666302090]
+texture = SubResource("AtlasTexture_bjna2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2146448141]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_0s07e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1163948941]
+visible = false
+
+[node name="DialogBoxTexture" type="TextureRect" parent="CanvasLayer" unique_id=1331461367]
+offset_left = 225.0
+offset_top = 474.0
+offset_right = 951.0
+offset_bottom = 619.0
+texture = ExtResource("3_0s07e")
+
+[node name="Pfp" type="TextureRect" parent="CanvasLayer/DialogBoxTexture" unique_id=1244033322]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 35.0
+offset_right = 106.0
+offset_bottom = 130.0
+texture = ExtResource("4_aqj1y")
+
+[node name="DialogueLabel" type="Label" parent="CanvasLayer" unique_id=193004273]
+offset_left = 357.0
+offset_top = 513.0
+offset_right = 926.0
+offset_bottom = 602.0
+text = "Hello World!"
+label_settings = SubResource("LabelSettings_0s07e")
+autowrap_mode = 3
+
+[node name="NameLabel" type="Label" parent="CanvasLayer" unique_id=394831342]
+offset_left = 229.0
+offset_top = 476.0
+offset_right = 387.0
+offset_bottom = 499.0
+text = "Green Ninja"
+label_settings = SubResource("LabelSettings_aqj1y")
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2087163617]
+stream = ExtResource("5_n8r46")

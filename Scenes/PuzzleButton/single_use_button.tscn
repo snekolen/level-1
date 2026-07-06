@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cqgm8m47go25j"]
+
+[ext_resource type="PackedScene" uid="uid://dxkxi6dn37son" path="res://Scenes/PuzzleButton/puzzle_button.tscn" id="1_m0l41"]
+[ext_resource type="Texture2D" uid="uid://cwqxbs2uuvsat" path="res://Assets/Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetDungeon.png" id="2_oalym"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dmjo"]
+atlas = ExtResource("2_oalym")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6l4rq"]
+atlas = ExtResource("2_oalym")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7hsej"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dmjo")
+}],
+"loop": true,
+"name": &"Pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6l4rq")
+}],
+"loop": true,
+"name": &"Unpressed",
+"speed": 5.0
+}]
+
+[node name="SingleUseButton" unique_id=408648214 instance=ExtResource("1_m0l41")]
+is_single_use = true
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=242187677]
+sprite_frames = SubResource("SpriteFrames_7hsej")

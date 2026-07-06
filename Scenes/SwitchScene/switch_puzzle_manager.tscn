@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dywrajhhybv0s"]
+
+[ext_resource type="Script" uid="uid://ccochthctwt0q" path="res://Scenes/SwitchScene/switch_puzzle_manager.gd" id="1_4l7n0"]
+
+[node name="SwitchPuzzleManager" type="Marker2D" unique_id=937574052]
+gizmo_extents = 30.0
+script = ExtResource("1_4l7n0")
+target_score = 3

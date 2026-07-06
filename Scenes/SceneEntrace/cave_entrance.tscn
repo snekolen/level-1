@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d2j5px1blwlba"]
+
+[ext_resource type="Script" uid="uid://xq2fpyjys2dl" path="res://Scenes/SceneEntrace/cave_entrance.gd" id="1_i2a4a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kr7le"]
+size = Vector2(16, 18)
+
+[node name="CaveEntrance" type="Area2D" unique_id=1161248303]
+collision_mask = 2
+script = ExtResource("1_i2a4a")
+next_scene = "res://Scenes/DungeonScene/dungeon_scene.tscn"
+player_spawn_position = Vector2(263, -93)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763396877]
+shape = SubResource("RectangleShape2D_kr7le")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

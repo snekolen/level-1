@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://21enx6ha82i4"]
+
+[ext_resource type="PackedScene" uid="uid://byotcoaha7ps1" path="res://Scenes/Block/block.tscn" id="1_4tccs"]
+[ext_resource type="Texture2D" uid="uid://cwqxbs2uuvsat" path="res://Assets/Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetDungeon.png" id="2_8ron8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8ron8"]
+bounce = 0.29
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yqkf"]
+atlas = ExtResource("2_8ron8")
+region = Rect2(0.8529129, 32.953415, 14.518158, 15.076546)
+
+[node name="Block" unique_id=1155593414 instance=ExtResource("1_4tccs")]
+mass = 0.032
+physics_material_override = SubResource("PhysicsMaterial_8ron8")
+
+[node name="Sprite2D" parent="." index="1" unique_id=507657344]
+texture = SubResource("AtlasTexture_5yqkf")

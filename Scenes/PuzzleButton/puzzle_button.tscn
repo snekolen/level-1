@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dxkxi6dn37son"]
+
+[ext_resource type="Texture2D" uid="uid://cwqxbs2uuvsat" path="res://Assets/Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetDungeon.png" id="1_4jafl"]
+[ext_resource type="Script" uid="uid://b5mp5qf7ujn0c" path="res://Scenes/PuzzleButton/puzzle_button.gd" id="1_dls00"]
+[ext_resource type="AudioStream" uid="uid://baw020rql47mw" path="res://Assets/Ninja Adventure - Asset Pack/Sounds/Game/Gold1.wav" id="3_lffmm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c66ud"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dls00"]
+atlas = ExtResource("1_4jafl")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lffmm"]
+atlas = ExtResource("1_4jafl")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n7725"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dls00")
+}],
+"loop": true,
+"name": &"Pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lffmm")
+}],
+"loop": true,
+"name": &"Unpressed",
+"speed": 5.0
+}]
+
+[node name="PuzzleButton" type="Area2D" unique_id=408648214]
+collision_layer = 4
+collision_mask = 14
+script = ExtResource("1_dls00")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383201009]
+shape = SubResource("RectangleShape2D_c66ud")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=242187677]
+sprite_frames = SubResource("SpriteFrames_n7725")
+animation = &"Unpressed"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1115034792]
+stream = ExtResource("3_lffmm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dt5t2focfro5r"]
+
+[ext_resource type="Script" uid="uid://ndgtjngw0k50" path="res://Scenes/SceneManager/scene_manager.gd" id="1_car14"]
+
+[node name="SceneManager" type="Node2D" unique_id=1805511271]
+script = ExtResource("1_car14")
